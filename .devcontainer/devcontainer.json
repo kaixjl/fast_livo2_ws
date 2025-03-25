@@ -1,0 +1,15 @@
+{
+  "name": "melodic desktop-full",
+  "dockerFile": "Dockerfile",
+  "runArgs": [
+    "--privileged",
+    "--network=host"
+  ],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/root/catkin_ws,type=bind",
+  "workspaceFolder": "/root/catkin_ws",
+  "mounts": [
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.bash_history,target=/home/vscode/.bash_history,type=bind",
+    "source=C:/Home/local/Datasets,target=/data,type=bind",
+    "source=C:/Home/local/Datasets/MetaCam/PCDs/fastlivo2/out,target=/root/catkin_ws/src/FAST-LIVO2/Log/PCD,type=bind"
+  ]
+}

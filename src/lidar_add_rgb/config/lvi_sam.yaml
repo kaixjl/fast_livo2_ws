@@ -1,0 +1,56 @@
+
+topic_lidar_in: /lvi_sam/lidar/deskew/cloud_deskewed
+topic_lidar_out: /lidar_out
+topic_odom_in: /lvi_sam/lidar/mapping/odometry
+save_pcd: /root/out/lidar.pcd
+
+save_rosbag: true
+save_rosbag_dir: /root/out
+
+down_size: 1
+
+method: 1               # 1: lvisam  2: fast lio2   3: fast livo
+
+save_assessment: false
+save_assessment_dir: /root/out
+
+
+
+
+lidar0:
+  T_imu_lidar:
+    [1.0, 0.0, 0.0, 0.011,
+    0.0, 1.0, 0.0, 0.02329,
+    0.0, 0.0, 1.0, -0.04412,
+    0.0, 0.0, 0.0, 1.0]
+  rostopic: /livox/lidar
+
+max_cameras: 2
+cam0:
+  T_lidar_cam:    ##imu to camera
+    [0.8457034169133547,0.33137997930645224,0.41829778858599376, 0.017711385480025606,
+    -0.44395637765895596, 0.0019350458293002082, 0.8960463103732853, 0.04356874378300816,
+    0.2961223823979132, -0.9434953973986808, 0.14875473011131538, -0.06934825081262372,
+    0.0, 0.0, 0.0, 1.0]
+  cam_overlaps: [1]
+  camera_model: pinhole
+  distortion_coeffs: [-0.008279198062566055, 0.0055281006450989675, -0.006692194007479428, 0.0011702809838078792]
+  distortion_model: equidistant
+  intrinsics: [1191.1421088729005, 1191.1017113614932, 1536.6321738537547, 1982.1183930429631] #fu, fv, cu, cv
+  resolution: [1520, 2016]
+  rostopic: /camera/left/jpeg
+  timeshift_cam_imu: 0.0 
+cam1:
+  T_lidar_cam: 
+    [-0.8558750347888624,0.3329891265653168,0.3957223349956762, 0.022600654081116996,
+    -0.42458089362469664,-0.015488704839962952,-0.9052575129714385, -0.03723983937386819,
+    -0.2953116821157214,-0.9428034480270251, 0.15463721671814723, -0.07012855600103128,
+    0.0, 0.0, 0.0, 1.0]
+  cam_overlaps: [0]
+  camera_model: pinhole
+  distortion_coeffs: [-0.004350068550136571,-0.00540396536751833,0.002055660335640332,-0.0009265161218578178]
+  distortion_model: equidistant
+  intrinsics: [1192.0485687883252, 1191.7498657396006, 1535.3945986917586, 2067.2755802199804] #fu, fv, cu, cv
+  resolution: [1520, 2016]
+  rostopic: /camera/right/jpeg
+  timeshift_cam_imu: 0.0 
