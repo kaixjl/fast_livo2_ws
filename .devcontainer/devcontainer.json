@@ -1,5 +1,5 @@
 {
-  "name": "melodic desktop-full",
+  "name": "fastlivo2-noetic-desktop-full",
   "dockerFile": "Dockerfile",
   "runArgs": [
     "--privileged",
