@@ -209,6 +209,10 @@ void LIVMapper::initializeSubscribersAndPublishers(ros::NodeHandle &nh, image_tr
   pubImage = it.advertise("/rgb_img", 1);
   pubImuPropOdom = nh.advertise<nav_msgs::Odometry>("/LIVO2/imu_propagate", 10000);
   imu_prop_timer = nh.createTimer(ros::Duration(0.004), &LIVMapper::imu_prop_callback, this);
+
+  // lidar add rgb
+  pub_undistort_cloud = nh.advertise<sensor_msgs::PointCloud2>("/undistort_cloud", 100);
+  pubPath_ = nh.advertise<nav_msgs::Odometry>("/path_", 10);
 }
 
 void LIVMapper::handleFirstFrame() 
@@ -445,6 +449,31 @@ void LIVMapper::handleLIO()
   publish_path(pubPath);
   publish_mavros(mavros_pose_publisher);
 
+  // lidar add rgb
+  nav_msgs::Odometry current_pose;
+  current_pose.header.stamp          = ros::Time().fromSec(current_time);
+  current_pose.header.frame_id       = "camera_init";
+  auto pos_lid = _state.pos_end + _state.rot_end * extT;
+  
+  current_pose.pose.pose.position.x = pos_lid(0);
+  current_pose.pose.pose.position.y = pos_lid(1);
+  current_pose.pose.pose.position.z = pos_lid(2);        
+  current_pose.pose.pose.orientation.x = geoQuat.x;
+  current_pose.pose.pose.orientation.y = geoQuat.y;
+  current_pose.pose.pose.orientation.z = geoQuat.z;
+  current_pose.pose.pose.orientation.w = geoQuat.w;
+  pubPath_.publish(current_pose);
+
+  sensor_msgs::PointCloud2 cloud_out;
+  std::cout<<"feats_undistort size:"<<feats_undistort->size()<<std::endl;
+  pcl::toROSMsg(*feats_undistort, cloud_out);
+
+  cloud_out.header.stamp = ros::Time().fromSec(current_time);
+  cloud_out.header.frame_id = "camera_init";
+  pub_undistort_cloud.publish(cloud_out);
+
+
+
   frame_num++;
   aver_time_consu = aver_time_consu * (frame_num - 1) / frame_num + (t4 - t0) / frame_num;
 
@@ -528,6 +557,7 @@ void LIVMapper::run()
   while (ros::ok()) 
   {
     ros::spinOnce();
+    current_time = lid_header_time_buffer.front();
     if (!sync_packages(LidarMeasures)) 
     {
       rate.sleep();

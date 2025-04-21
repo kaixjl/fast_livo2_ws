@@ -21,6 +21,7 @@ void OdomCallback(const nav_msgs::Odometry::ConstPtr &msg)
     poses_time.push_back(msg->header.stamp.toSec());
     ROS_INFO("Odom callback: %f, %f, %f, %f, %f, %f", x, y, z, roll, pitch, yaw);
     lidar_odoms.push_back(msg);
+    // ROS_WARN("[#lidar_add_rgb][#Notice][#Data_Arrived]An odom arrived.");
 }
 
 
@@ -45,6 +46,7 @@ void imageCallback_0(const sensor_msgs::CompressedImage::ConstPtr& msg)
 
     image_msg->header = msg->header;    
     image0_msgs.push_back(image_msg);
+    // ROS_WARN("[#lidar_add_rgb][#Notice][#Data_Arrived]A img(0) arrived.");
 }
 void imageCallback_1(const sensor_msgs::CompressedImage::ConstPtr& msg)
 {
@@ -64,7 +66,8 @@ void imageCallback_1(const sensor_msgs::CompressedImage::ConstPtr& msg)
     camera_time_1.push_back(msg->header.stamp.toSec());
 
     image_msg->header = msg->header;    
-    image1_msgs.push_back(image_msg);    
+    image1_msgs.push_back(image_msg);  
+    // ROS_WARN("[#lidar_add_rgb][#Notice][#Data_Arrived]A img(1) arrived.");  
 }
 
 void standard_handler(const sensor_msgs::PointCloud2::ConstPtr &msg)
@@ -75,6 +78,7 @@ void standard_handler(const sensor_msgs::PointCloud2::ConstPtr &msg)
     lidar_time.push_back(msg->header.stamp.toSec());
     frame_id = msg->header.frame_id;
     lidar_msgs.push_back(msg);
+    // ROS_WARN("[#lidar_add_rgb][#Notice][#Data_Arrived]A pcl arrived.");
 }
 
 int check_key_input() {

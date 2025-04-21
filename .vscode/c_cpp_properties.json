@@ -1,0 +1,26 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/opt/ros/noetic/include/**",
+        "/root/catkin_ws/devel/include/**",
+        "/root/catkin_ws/src/data_preprocessing/include/**",
+        "/root/catkin_ws/src/FAST-LIVO2/include/**",
+        "/root/catkin_ws/src/lidar_add_rgb/include/**",
+        "/root/catkin_ws/src/rpg_vikit/vikit_common/include/**",
+        "/root/catkin_ws/src/rpg_vikit/vikit_ros/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}
