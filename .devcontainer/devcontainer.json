@@ -10,7 +10,7 @@
   "mounts": [
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.bash_history,target=/home/vscode/.bash_history,type=bind",
     "source=C:/Home/local/Datasets,target=/data,type=bind",
-    "source=C:/Home/local/Datasets/MetaCam/PCDs/fastlivo2/out,target=/root/catkin_ws/src/FAST-LIVO2/Log/PCD,type=bind"
+    "source=${localWorkspaceFolder}/out,target=/root/out,type=bind"
   ],
   "customizations": {
     "vscode": {
