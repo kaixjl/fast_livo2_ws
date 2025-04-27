@@ -3,13 +3,19 @@
   "dockerFile": "Dockerfile",
   "runArgs": [
     "--privileged",
-    "--network=host"
+    "--network=host",
+    "--gpus=all"
   ],
+  "remoteEnv": {
+		"DISPLAY": "${localEnv:DISPLAY}",
+    "NVIDIA_DRIVER_CAPACITIES": "all"
+  },
   "workspaceMount": "source=${localWorkspaceFolder},target=/root/catkin_ws,type=bind",
   "workspaceFolder": "/root/catkin_ws",
   "mounts": [
+    "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind,consistency=cached",
     "source=${localEnv:HOME}${localEnv:USERPROFILE}/.bash_history,target=/home/vscode/.bash_history,type=bind",
-    "source=C:/Home/local/Datasets,target=/data,type=bind",
+    "source=/media/kaixjl/HXMSSD23/Datasets,target=/root/catkin_ws/data,type=bind",
     "source=${localWorkspaceFolder}/out,target=/root/out,type=bind"
   ],
   "customizations": {

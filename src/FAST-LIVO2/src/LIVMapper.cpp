@@ -563,6 +563,7 @@ void LIVMapper::run()
       rate.sleep();
       continue;
     }   
+  
     handleFirstFrame();
 
     processImu();
@@ -715,17 +716,20 @@ void LIVMapper::standard_pcl_cbk(const sensor_msgs::PointCloud2::ConstPtr &msg)
   if (!lidar_en) return;
   mtx_buffer.lock();
   // cout<<"got feature"<<endl;
-  if (msg->header.stamp.toSec() < last_timestamp_lidar)
+  double cur_head_time = msg->header.stamp.toSec();
+  ROS_INFO("Get LiDAR, its header time: %.6f", cur_head_time);
+  if (cur_head_time < last_timestamp_lidar)
   {
     ROS_ERROR("lidar loop back, clear buffer");
     lid_raw_data_buffer.clear();
   }
-  // ROS_INFO("get point cloud at time: %.6f", msg->header.stamp.toSec());
+  // ROS_INFO("get point cloud at time: %.6f", cur_head_time);
   PointCloudXYZI::Ptr ptr(new PointCloudXYZI());
   p_pre->process(msg, ptr);
   lid_raw_data_buffer.push_back(ptr);
-  lid_header_time_buffer.push_back(msg->header.stamp.toSec());
-  last_timestamp_lidar = msg->header.stamp.toSec();
+  lid_header_time_buffer.push_back(cur_head_time);
+  last_timestamp_lidar = cur_head_time;
+  ROS_INFO("Finished Preprocessing LiDAR");
 
   mtx_buffer.unlock();
   sig_buffer.notify_all();
