@@ -13,6 +13,9 @@ RUN cd ~ && git clone https://github.com/strasdat/Sophus.git && cd Sophus && git
 RUN cd ~ && git clone https://github.com/Livox-SDK/Livox-SDK.git && cd Livox-SDK && \
     mkdir -p build && cd build && cmake .. && make && make install && cd ~ && rm -r Livox-SDK/.git
 
+# install dependencies for ERASOR
+RUN apt update && apt install -y ros-noetic-jsk-recognition ros-noetic-jsk-common-msgs ros-noetic-jsk-rviz-plugins && apt clean && rm -r /var/lib/apt/lists/*
+
 # other configurations
 RUN sed -i 's/^.*PermitRootLogin.*$/PermitRootLogin yes/' /etc/ssh/sshd_config
 RUN sed -i 's/^.*PasswordAuthentication.*$/PasswordAuthentication yes/' /etc/ssh/sshd_config
