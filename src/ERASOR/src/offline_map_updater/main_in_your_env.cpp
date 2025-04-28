@@ -89,7 +89,7 @@ int main(int argc, char **argv)
      */
     // Set target data
     cout << "\033[1;32mTarget directory:" << DATA_DIR << "\033[0m" << endl;
-    string raw_map_path = DATA_DIR + "/dense_global_map.pcd";
+    string raw_map_path = DATA_DIR + "/lidar.pcd";
     string pose_path = DATA_DIR + "/poses_lidar2body.csv";
     string pcd_dir = DATA_DIR + "/pcds"; //
     // Load raw pointcloud
@@ -103,7 +103,7 @@ int main(int argc, char **argv)
         signal(SIGINT, erasor_utils::signal_callback_handler);
 
         pcl::PointCloud<PointType>::Ptr srcCloud(new pcl::PointCloud<PointType>);
-        string pcd_name = (boost::format("%s/%06d.pcd") % pcd_dir % i).str();
+        string pcd_name = (boost::format("%s/%d.pcd") % pcd_dir % i).str();
         erasor_utils::load_pcd(pcd_name, srcCloud);
 
         erasor::node node;

@@ -10,7 +10,7 @@ down_size: 1
 
 method: 3               # 1: lvisam  2: fast lio2   3: fast livo
 
-save_assessment: false
+save_assessment: true
 save_assessment_dir: /root/out
 
 

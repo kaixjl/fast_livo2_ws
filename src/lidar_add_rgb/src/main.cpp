@@ -430,22 +430,51 @@ int main(int argc, char* argv[]) {
     if(save_assessment){
         for(int j =0;j<save_pcds.size();j++){
             std::string index_ = std::to_string(j);
-            pcl::io::savePCDFileBinary(save_assessment_dir + "/" + index_ + ".pcd", *save_pcds[j]);
+            pcl::io::savePCDFileBinary(save_assessment_dir + "/pcds/" + index_ + ".pcd", *save_pcds[j]);
         }
+
+        // poses_lidar2body.csv (trans+quat)
         std::ofstream  file_pose_optimized;
-        std::string pose_file (save_assessment_dir+ "/poses.txt");
+        std::string pose_file (save_assessment_dir+ "/poses_lidar2body.csv");
         file_pose_optimized.open(pose_file, std::ios::out);                          //  使用std::ios::out 可实现覆盖
         if(!file_pose_optimized){
             std::cout << "can not open  file to save pose " << std::endl;
-        }                
-        for(int j =0;j<save_poses.size();j++){
-            Eigen::Matrix3f R = save_poses[j].block(0,0,3,3).matrix();
-            Eigen::Quaternionf quaternion(R);
-            file_pose_optimized << std::fixed  
-                                                        <<  save_time[j]  << " " << save_poses[j](0,3)   << " "<<   save_poses[j](1,3)  << " "  <<    save_poses[j](2,3)  <<  " "
-                                                        <<  quaternion.x()  << " " << quaternion.y()   << " "<<   quaternion.z()  << " "  <<    quaternion.w()  
-                                                        <<  std::endl;                        
         }
+        else
+        {
+            for(int j =0;j<save_poses.size();j++){
+                Eigen::Matrix3f R = save_poses[j].block(0,0,3,3).matrix();
+                Eigen::Quaternionf quaternion(R);
+                file_pose_optimized << std::fixed  
+                                                            << j << "," <<  save_time[j]  << "," << save_poses[j](0,3)   << ","<<   save_poses[j](1,3)  << ","  <<    save_poses[j](2,3)  <<  ","
+                                                            <<  quaternion.x()  << "," << quaternion.y()   << ","<<   quaternion.z()  << ","  <<    quaternion.w()  
+                                                            <<  std::endl;                        
+            }
+            file_pose_optimized.close();
+        }
+
+        // poses.txt (matrix12)
+        std::ofstream  file2_pose_optimized;
+        std::string pose_file2 (save_assessment_dir+ "/poses.txt");
+        file2_pose_optimized.open(pose_file2, std::ios::out);                          //  使用std::ios::out 可实现覆盖
+        if(!file2_pose_optimized){
+            std::cout << "can not open  file to save pose " << std::endl;
+        }
+        else
+        {
+            for(int j =0;j<save_poses.size();j++){
+                Eigen::Matrix3f R = save_poses[j].block(0,0,3,3).matrix();
+                Eigen::Quaternionf quaternion(R);
+                file2_pose_optimized << std::fixed  
+                                                            << save_poses[j](0,0)   << " "<< save_poses[j](0,1)  << " "  << save_poses[j](0,2)  <<  " "  << save_poses[j](0,3)  <<  " "
+                                                            << save_poses[j](1,0)   << " "<< save_poses[j](1,1)  << " "  << save_poses[j](1,2)  <<  " "  << save_poses[j](1,3)  <<  " "
+                                                            << save_poses[j](2,0)   << " "<< save_poses[j](2,1)  << " "  << save_poses[j](2,2)  <<  " "  << save_poses[j](2,3)
+                                                            <<  std::endl;                        
+            }
+            file2_pose_optimized.close();
+        }
+
+        std::cout<<"assessment saved at "<< save_assessment_dir <<std::endl<<std::endl;
     }
 
 	}
