@@ -2,3 +2,6 @@
 /devel/
 /.catkin_tools/
 /logs/
+/out/
+.catkin_tools/
+.vscode/
